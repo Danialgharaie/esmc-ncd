@@ -1,0 +1,737 @@
+[
+  {
+    "id": "biohub/ESMC-6B-sae-k64-codebook16384",
+    "revision": "81f1e241befdde64bd0fca847264a768bffa6160",
+    "config": {
+      "available_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "codebook_dim": 16384,
+      "d_model": 2560,
+      "k": 64,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-k64-codebook131072",
+    "revision": "422dbfb77cba15108dd94f86a267bd86fce5b82c",
+    "config": {
+      "available_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "codebook_dim": 131072,
+      "d_model": 2560,
+      "k": 64,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-mlp-k64-codebook131072",
+    "revision": "0b9ecfecc460f344409ff739925fa5032ea9819e",
+    "config": {
+      "available_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "codebook_dim": 131072,
+      "d_model": 2560,
+      "k": 64,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": true
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k16-codebook8192",
+    "revision": "0ebb505593ddcd4f675c0e4ba7c99975e9b7e95c",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 8192,
+      "d_model": 2560,
+      "k": 16,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k16-codebook16384",
+    "revision": "c773b7335de6471d4623ac6f57c4474d0b81935c",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 16384,
+      "d_model": 2560,
+      "k": 16,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k16-codebook32768",
+    "revision": "215521badbedce0768cfdb69aad7c9a35808a7e7",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 32768,
+      "d_model": 2560,
+      "k": 16,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k16-codebook65536",
+    "revision": "4c0d3c55d5882c1abae0cfafe0056b42c811cc17",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 65536,
+      "d_model": 2560,
+      "k": 16,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k16-codebook131072",
+    "revision": "644e1aaa8eeb0b342b1f37b749a3d2a1634639b6",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 131072,
+      "d_model": 2560,
+      "k": 16,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k32-codebook8192",
+    "revision": "705c7b56d050931d1c0dbacb39dec9296e79bd3b",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 8192,
+      "d_model": 2560,
+      "k": 32,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k32-codebook16384",
+    "revision": "9e4468a0ab979b41e8f58e7fee65db0a82b580f7",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 16384,
+      "d_model": 2560,
+      "k": 32,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k32-codebook32768",
+    "revision": "46a01f9a9477094a7e8bbd276e6a073cbac62840",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 32768,
+      "d_model": 2560,
+      "k": 32,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k32-codebook65536",
+    "revision": "dbef3355283eb251d5dac2ce8ccb81a5e63ec9d0",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 65536,
+      "d_model": 2560,
+      "k": 32,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k32-codebook131072",
+    "revision": "27c840cc686268a05039aae55562e676322e5a08",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 131072,
+      "d_model": 2560,
+      "k": 32,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k64-codebook8192",
+    "revision": "eecc1ba660ae22de19b5104d70738d801f5a59d5",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 8192,
+      "d_model": 2560,
+      "k": 64,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k64-codebook16384",
+    "revision": "8d1b04bd6278c40ed72767d7f5ea5b2e95315e2f",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 16384,
+      "d_model": 2560,
+      "k": 64,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k64-codebook32768",
+    "revision": "f276628a84a3dac9ece129e122d0b01b3a4b3cab",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 32768,
+      "d_model": 2560,
+      "k": 64,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k64-codebook65536",
+    "revision": "9cbb7a6642dc953be246783f0a0d21e44504e184",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 65536,
+      "d_model": 2560,
+      "k": 64,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k64-codebook131072",
+    "revision": "8fa7720b591215700d445cab6cb47daeeadf12c9",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 131072,
+      "d_model": 2560,
+      "k": 64,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k128-codebook8192",
+    "revision": "49401ff3ffddbd217ed1548cb776ec4fb080f2f1",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 8192,
+      "d_model": 2560,
+      "k": 128,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k128-codebook16384",
+    "revision": "1beb8f0da6eff77590a456b00ed02e24e2ab7e38",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 16384,
+      "d_model": 2560,
+      "k": 128,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k128-codebook32768",
+    "revision": "167b20e6bc720d269a10b333279fe78e16b64a2d",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 32768,
+      "d_model": 2560,
+      "k": 128,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k128-codebook65536",
+    "revision": "4233c00d9f4564c0eb894552613e0463c40ff537",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 65536,
+      "d_model": 2560,
+      "k": 128,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k128-codebook131072",
+    "revision": "1a2a54ccb12d3f1fc9ecc94c83803c29e1fb968f",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 131072,
+      "d_model": 2560,
+      "k": 128,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k256-codebook8192",
+    "revision": "153d82220d0537f00c278894be6a451b1fe1ea27",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 8192,
+      "d_model": 2560,
+      "k": 256,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k256-codebook16384",
+    "revision": "475a4265ac5358c0767982ca71a4860377a5c376",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 16384,
+      "d_model": 2560,
+      "k": 256,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k256-codebook32768",
+    "revision": "3dbf494716c067e27f02dd0e67994c73a7b03788",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 32768,
+      "d_model": 2560,
+      "k": 256,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k256-codebook65536",
+    "revision": "44c340dbcc0d62c7b984eac665a24cc362797faf",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 65536,
+      "d_model": 2560,
+      "k": 256,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k256-codebook131072",
+    "revision": "57250abd87b53c176cfab8bd132656e3fe4fdb04",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 131072,
+      "d_model": 2560,
+      "k": 256,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k512-codebook8192",
+    "revision": "6c6432e4adf00956ff3daec3ff1311c19b8d733d",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 8192,
+      "d_model": 2560,
+      "k": 512,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k512-codebook16384",
+    "revision": "138c2056fd2f6bccd945e5595635e26fdc8d8e12",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 16384,
+      "d_model": 2560,
+      "k": 512,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k512-codebook32768",
+    "revision": "edf5905c97bed42a875bb9b9ebe22448941c94e6",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 32768,
+      "d_model": 2560,
+      "k": 512,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k512-codebook65536",
+    "revision": "261286c00aa8d30233d7a729a7b465b9365d3fe2",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 65536,
+      "d_model": 2560,
+      "k": 512,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  },
+  {
+    "id": "biohub/ESMC-6B-sae-layer60-k512-codebook131072",
+    "revision": "609338b86d9c0658536d736a655ef63e3eda6e0c",
+    "config": {
+      "available_layers": [
+        60
+      ],
+      "codebook_dim": 131072,
+      "d_model": 2560,
+      "k": 512,
+      "model_type": "esmc_sae",
+      "transformers_version": "4.57.6",
+      "use_residual_update_instead_of_states": false
+    }
+  }
+]

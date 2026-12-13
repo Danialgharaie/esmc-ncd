@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ESM C 6B · Neural circuit diagrams</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #faf9f5;
+        color: #222a2b;
+        font:
+          19px/1.65 Georgia,
+          serif;
+      }
+      button,
+      summary,
+      aside,
+      dialog {
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        color: inherit;
+        border: none;
+        padding: 7px 10px;
+        border-radius: 5px;
+      }
+      button:hover,
+      button:focus-visible {
+        background: #8882;
+      }
+      dialog {
+        width: 100%;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: #1e1e1e;
+        color: #eee;
+      }
+      dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      dialog.light {
+        background: white;
+        color: #222;
+      }
+      .bar,
+      .crumb,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        border-bottom: 1px solid #8885;
+      }
+      .bar b {
+        margin-right: auto;
+      }
+      .bar button,
+      .tools button {
+        border: 1px solid #8885;
+      }
+      .crumb button {
+        color: inherit;
+        opacity: 0.86;
+        padding: 2px 5px;
+        font-size: 13px;
+      }
+      .crumb button:last-child {
+        font-weight: bold;
+        opacity: 1;
+      }
+      .stage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        position: relative;
+      }
+      aside {
+        width: 290px;
+        max-width: 85vw;
+        overflow: auto;
+        border-right: 1px solid #8885;
+        padding: 10px 8px;
+        flex-shrink: 0;
+      }
+      aside button {
+        display: block;
+        text-align: left;
+        width: 100%;
+        font-size: 13px;
+        padding: 6px 5px;
+      }
+      aside button[aria-current] {
+        background: #cbb36529;
+        color: #ffdb81;
+        font-weight: 600;
+      }
+      .light aside button[aria-current] {
+        color: #654d13;
+      }
+      aside details {
+        margin-left: 11px;
+        border-left: 1px solid #8884;
+        padding-left: 5px;
+      }
+      aside > details {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      aside summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+      }
+      aside summary:before {
+        content: "›";
+        width: 12px;
+      }
+      aside details[open] > summary:before {
+        content: "⌄";
+      }
+      iframe {
+        flex: 1;
+        border: 0;
+        min-width: 0;
+        height: 100%;
+      }
+      .tools {
+        border-top: 1px solid #8885;
+        border-bottom: none;
+      }
+      .tools span {
+        font-size: 13px;
+        margin-right: auto;
+        opacity: 0.85;
+      }
+      #zoom {
+        min-width: 42px;
+        text-align: center;
+        font-size: 12px;
+      }
+      #related {
+        display: flex;
+        gap: 3px;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 6px 12px;
+        border-top: 1px solid #8885;
+        font-size: 12px;
+      }
+      #related button {
+        background: #8882;
+        padding: 4px 9px;
+        font-size: 12px;
+      }
+      @media (max-width: 760px) {
+        .bar b,
+        .tools span {
+          display: none;
+        }
+        .bar,
+        .tools {
+          padding: 6px;
+          gap: 3px;
+        }
+        .bar button,
+        .tools button {
+          font-size: 13px;
+          padding: 5px 8px;
+        }
+        aside {
+          position: absolute;
+          inset: 0 auto 0 0;
+          z-index: 2;
+          background: #1e1e1e;
+        }
+        .light aside {
+          background: white;
+        }
+        #related {
+          max-height: 95px;
+          overflow: auto;
+        }
+        .crumb {
+          padding: 5px;
+          gap: 0;
+        }
+        .crumb button {
+          font-size: 11px;
+        }
+        #leave {
+          margin-left: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <dialog id="panel" aria-label="Circuit explorer">
+      <div class="bar">
+        <button id="toggle">Diagrams</button><b>ESM C 6B</b
+        ><button id="up">↑ Parent</button
+        ><button id="whole">Full circuit</button
+        ><button id="leave">Reset</button>
+      </div>
+      <div class="crumb" aria-label="Breadcrumbs"></div>
+      <div class="stage">
+        <aside aria-label="All diagrams"></aside>
+        <iframe title="Neural circuit"></iframe>
+      </div>
+      <div id="related"></div>
+      <div class="tools">
+        <span>Open gold blocks · Select an axis to trace it · Drag to pan</span
+        ><button id="theme">Light</button
+        ><button id="minus" aria-label="Zoom out">−</button
+        ><output id="zoom"></output
+        ><button id="plus" aria-label="Zoom in">+</button
+        ><button id="fit">Fit</button><button id="copy">Copy link</button>
+      </div>
+    </dialog>
+    <script>
+      const [titles, tree, pages, scripts] = NCD_DATA;
+      const $ = (s) => document.querySelector(s),
+        dlg = $("dialog"),
+        frame = $("iframe"),
+        nav = $("aside"),
+        mobile = () => innerWidth <= 760;
+
+      let route = [],
+        bright = false;
+      const parent = Object.fromEntries(
+        Object.entries(tree).flatMap(([k, v]) => v.map((i) => [i, k])),
+      );
+      const path = (k) => (parent[k] ? [...path(parent[k]), k] : [k]);
+      function go(arr) {
+        if (arr.every((k) => Object.hasOwn(pages, k))) {
+          let h = "#" + arr.join("/");
+          if (h !== location.hash) location.hash = h;
+        }
+      }
+      function btn(k) {
+        return '<button data-key="' + k + '">' + titles[k] + "</button>";
+      }
+      function branch(k) {
+        return tree[k]
+          ? "<details open><summary>" +
+              btn(k) +
+              "</summary>" +
+              tree[k].map(branch).join("") +
+              "</details>"
+          : btn(k);
+      }
+      nav.innerHTML = branch("encoder");
+      nav.hidden = mobile();
+      function send(type, obj) {
+        frame.contentWindow.postMessage({ type: "ncd:" + type, ...obj }, "*");
+      }
+      function leave() {
+        go(path("encoder"));
+      }
+      function load() {
+        const parts = location.hash.slice(1).split("/");
+        if (!parts.every((k) => Object.hasOwn(pages, k))) {
+          parts.splice(0, parts.length, "encoder");
+        }
+        route = parts.length === 1 ? path(parts[0]) : parts;
+        let k = route.at(-1);
+        if (!dlg.open) {
+          dlg.showModal();
+        }
+        if (mobile()) nav.hidden = true;
+        $("#up").disabled = route.length < 2;
+        $(".crumb").innerHTML = route
+          .map(
+            (id, i) =>
+              '<button data-level="' + i + '">' + titles[id] + "</button>",
+          )
+          .join(" › ");
+        nav
+          .querySelectorAll("button")
+          .forEach((b) => b.removeAttribute("aria-current"));
+        let current = nav.querySelector('[data-key="' + k + '"]');
+        current.setAttribute("aria-current", "page");
+        for (
+          let d = current.closest("details");
+          d;
+          d = d.parentElement.closest("details")
+        )
+          d.open = true;
+        current.scrollIntoView({ block: "nearest" });
+        let related = tree[k] || [];
+        $("#related").innerHTML = related.length
+          ? "Inside this view " + related.map(btn).join("")
+          : "";
+        $("#related").style.display = related.length ? "flex" : "none";
+        $("#zoom").textContent = "…";
+
+        let doc = pages[k].replace(
+          /<script src="([^"]+)"><\/script>/g,
+          (_, s) =>
+            "<script>" +
+            scripts[s].replaceAll("</scr" + "ipt", "<\\/script") +
+            "<\/script>",
+        );
+        if (bright) doc = doc.replace('"darkMode": true', '"darkMode": false');
+        frame.srcdoc = doc;
+      }
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.key) {
+          e.preventDefault();
+          go(path(b.dataset.key));
+        }
+        if (b.dataset.level) go(route.slice(0, +b.dataset.level + 1));
+      });
+      window.addEventListener("message", (e) => {
+        if (e.source !== frame.contentWindow) return;
+        let t = e.data?.type;
+        if (t === "ncd:state")
+          $("#zoom").textContent = Math.round(e.data.scale * 100) + "%";
+        if (t === "ncd:navigate") {
+          let k = new URL(e.data.href).pathname.split("/").pop().split(".")[0];
+          go(
+            route.includes(k)
+              ? route.slice(0, route.indexOf(k) + 1)
+              : [...route, k],
+          );
+        }
+        if (t === "ncd:escape") leave();
+      });
+      $("#toggle").onclick = () => (nav.hidden = !nav.hidden);
+      $("#leave").onclick = leave;
+      dlg.oncancel = (e) => {
+        e.preventDefault();
+        leave();
+      };
+      $("#up").onclick = () => go(route.slice(0, -1));
+      $("#whole").onclick = () => go(path("complete"));
+      $("#theme").onclick = () => {
+        bright = !bright;
+        dlg.classList.toggle("light", bright);
+        $("#theme").textContent = bright ? "Dark" : "Light";
+        send("set-theme", { theme: bright ? "light" : "dark" });
+      };
+      $("#plus").onclick = () => send("zoom", { step: 1 });
+      $("#minus").onclick = () => send("zoom", { step: -1 });
+      $("#fit").onclick = () => send("zoom", { fit: true });
+      $("#copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          $("#copy").textContent = "Copied";
+          setTimeout(() => ($("#copy").textContent = "Copy link"), 1500);
+        } catch {
+          prompt("Diagram URL", location.href);
+        }
+      };
+      window.onhashchange = load;
+      load();
+    </script>
+    <template id="credits">NCD_CREDITS</template>
+  </body>
+</html>

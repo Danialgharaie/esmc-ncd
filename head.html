@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- Generated diagram page; do not edit. -->
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scaled dot-product attention · ESM C 6B</title><script>(() => { const theme = new URLSearchParams(location.search).get('theme'); document.documentElement.dataset.ncdTheme = theme === 'light' || theme === 'dark' ? theme : 'dark'; })();</script><style>html[data-ncd-theme="light"]{color-scheme:light}html[data-ncd-theme="light"] body{background-color:#ffffff;color:#000000}html[data-ncd-theme="dark"]{color-scheme:dark}html[data-ncd-theme="dark"] body{background-color:#1e1e1e;color:#dedede}</style><style>/* The page is painted in the canvas colour of the dark theme before the
+       bundle runs, which is `darkDiagramTheme` in `src/display/Render/DiagramTheme.ts`,
+       and `src/display/loadingScreen.ts` repaints it in the theme of the
+       message once the message is known. */
+    html {
+      color-scheme: dark;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: sans-serif;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #1e1e1e;
+      color: #dedede;
+    }
+    .page-loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .page-loading-ring {
+      width: 36px;
+      height: 36px;
+      border: 3px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: page-loading-turn 0.9s linear infinite;
+    }
+    @keyframes page-loading-turn {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    button {
+      margin-right: 10px;
+      padding: 5px 10px;
+    }
+    @media (any-pointer: coarse) {
+      .inspection-box-close::after {
+        content: '';
+        position: absolute;
+        top: -6px;
+        right: -10px;
+        width: 64px;
+        height: 56px;
+      }
+    }
+    .diagram-container {
+      display: flex;
+      flex-direction: row;
+      min-width: 50px;
+      width: fit-content;
+      height: fit-content;
+    }
+    .horizontal-box {
+      display: flex;
+      flex-direction: row;
+      justify-content: start;
+      align-items: center;
+      height: fit-content;
+      width: fit-content;
+    }
+    .vertical-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      height: fit-content;
+      width: fit-content;
+    }
+    .anchor {
+      height: 20px;
+      width: 0px;
+    }
+    .fill {
+      height: 100%;
+      width: 100%;
+      /* display: flex;
+      flex-direction: row;
+      justify-content: start;
+      align-items: center; */
+      /* height: fit-content;
+      width: fit-content; */
+    }
+    .times {
+      display: flex;
+      flex-direction: column;
+      /* align-items: stretch; */
+      width: 100%;
+      flex-grow: 1; /* Don't grow unless forced */
+      flex-shrink: 1; /* Can shrink */
+      flex-basis: auto; /* Fit content */
+      justify-content: space-evenly;
+      /* min-width: 50px;
+      max-width: 100px; */
+      /* width: fit-content; */
+      /* max-width: 100px; */
+      flex: 1;
+    }
+    .compose {
+      display: flex;
+      flex-direction: row;
+      flex: 1 1 auto;
+      justify-content: start;
+      align-items: center;
+      height: fit-content;
+      width: fit-content;
+    }
+    .floating-svg {
+      position: absolute;
+      left: 0px;
+      /* right: 0px; */
+      top: 0px;
+      width: 0px;
+      height: 0px;
+      background-color: lightblue;
+      z-index: -2;
+    }
+    .floating-svg-2 {
+      position: absolute;
+      left: 0px;
+      /* right: 0px; */
+      top: 0px;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+    .floating-text {
+      /* This ensures it is not part of flexbox sizing. */
+      position: relative;
+      width: 0px;
+      height: 0px;
+      background-color: white;
+      /* border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 5px 10px; */
+      font-family: Arial, sans-serif;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      /* No need for z-index unless you have multiple overlapping elements */
+    }
+    .array-indexes {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      flex-grow: 1; /* Don't grow unless forced */
+      flex-shrink: 1; /* Can shrink */
+      flex-basis: auto; /* Fit content */
+      justify-content: space-evenly;
+      flex: 1;
+      width: fit-content;
+    }
+    .times-gap {
+      position: relative;
+      /* flex: 1 1 20px; */
+      height: 20px;
+      width: 100%;
+      /* width: fit-content; */
+      display: flex;
+      overflow: hidden;
+      width: fit-content;
+      svg { 
+        stroke-dasharray: 10,10;
+        min-width: 10px;
+        /* width: 100%; */
+      }
+    }
+    .separator {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+      height: 100%;
+    }
+    .morphism {
+      display: flex;
+      flex-direction: row;
+      /* min-width: 50px; */
+      width: fit-content;
+      height: 50px;
+      overflow: hidden;
+    }
+    .broadcasted {
+      display: flex;
+      /* flex: 0 1 50px; */
+      width: 50px;
+      height: 50px;
+      overflow: hidden;
+    }
+    .broadcasted-core {
+      position: relative;
+      width: 50px;
+      /* height: 50px; */
+      min-height: 0;
+      /* align-self: stretch; */
+    }
+    .broadcasted-horizontal-box {
+      display: flex;
+      /* flex: 1 1 auto; */
+      width: fit-content;
+      flex-direction: row;
+      /* justify-content: flex-start; */
+      align-items: center;
+      min-height: 0;
+    }
+    .broadcasted-anchor-column {
+      display: flex;
+      flex: 0 1 0px;
+      flex-direction: column;
+      width: 10px;
+      justify-content: space-around;
+    }
+    .broadcasted-anchor {
+      position: relative;
+      width: 10px;
+      height: 0px;
+      flex: 1 1 0px;
+    }
+    .wire {
+      position: relative;
+      flex: 1 1 20px;
+      height: 0px;
+      width: 0px;
+    }
+    /* New Styles */
+    .stack_main {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      min-width: 50px;
+      width: fit-content;
+      height: fit-content;
+    }
+    .stack_annotations {
+      position: absolute;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: row;
+      min-width: 50px;
+      width: fit-content;
+      height: fit-content;
+    }
+    .annotation_katex {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* The legend and the inspection boxes. `src/advanced_display/` writes the
+       colours of both, because they follow the diagram's theme. */
+    .axis-legend {
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+    .axis-legend td, .axis-legend th {
+      vertical-align: middle;
+    }
+    .inspection-box {
+      position: absolute;
+      overflow: auto;
+    }
+    .inspection-box-header {
+      font-size: 1.1em;
+    }
+    .inspection-box-references a {
+      color: inherit;
+    }
+    .inspection-box-diagram {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      width: fit-content;
+      height: fit-content;
+    }</style></head><body><h1 id="page-heading" hidden>tsncd</h1><div id="page-loading" class="page-loading"><div class="page-loading-ring"></div></div><div id="diagram" class="stack_main"></div><script type="application/json" id="tsncd-embedded-message">{"msgType": "dataUpdate", "data": "{\"uid_repository\": {\"1389192434\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 1389192434, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"d\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": null, \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"64\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}}, \"1763675791\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 1763675791, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"d\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": null, \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"64\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}, \"_size\": {\"__ref__\": 1389192434}}, \"433426983\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 433426983, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"h\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": null, \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"40\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}}, \"1258267935\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 1258267935, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"h\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": null, \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"40\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}, \"_size\": {\"__ref__\": 433426983}}, \"534219940\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 534219940, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"x\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}}}, \"1637696304\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 1637696304, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"x\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"_size\": {\"__ref__\": 534219940}}, \"2006008304\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 2006008304, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"y\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}}}, \"500388699\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 500388699, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"y\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"_size\": {\"__ref__\": 2006008304}}, \"1767574418\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 1767574418, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Attention probabilities}\", \"description\": \"The additive mask excludes padded keys or disallowed sequence IDs. Attention is bidirectional. Each row is normalized over key positions.\", \"fill_color\": \"#F3DBE7\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"layers.py \\u00b7 435\\u2013473\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L435-L473\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"P_{hij}=\\\\mathrm{softmax}_j(Q_{hi}K_{hj}^{T}/8+M_{ij})\", \"drawing\": null}}, \"911444200\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 911444200, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"d\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": null, \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"64\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}}, \"416246226\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 416246226, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"d\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": null, \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"64\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}, \"_size\": {\"__ref__\": 911444200}}, \"1781441881\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 1781441881, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Scaled dot-product attention}\", \"description\": \"\", \"fill_color\": \"#F3DBE7\", \"references\": [], \"formula\": null, \"drawing\": null}}}, \"data\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Composed\", \"content\": [{\"__type__\": \"ProductOfMorphisms\", \"content\": [{\"__type__\": \"Block\", \"body\": {\"__type__\": \"Composed\", \"content\": [{\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"Einops\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"einops\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"signature\": [[0], [0]]}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 1763675791}]}, {\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 1763675791}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [1, 0], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}, {\"__type__\": \"Rearrangement\", \"mapping\": [2, 0], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}], \"backup_degree\": null}, {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"Elementwise\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"\\\\div 8\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"operator\": \"sigmoid\"}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0, 1, 2], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}], \"backup_degree\": null}, {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"Elementwise\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"+M\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"operator\": \"sigmoid\"}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0, 1, 2], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}], \"backup_degree\": null}, {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"SoftMax\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"SoftMax\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"contracted\": false}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 500388699}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 500388699}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0, 1], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}]}], \"backup_degree\": null}]}, \"block_tag\": {\"__ref__\": 1767574418}}, {\"__type__\": \"Rearrangement\", \"mapping\": [0], \"_dom\": [{\"__type__\": \"Array\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 500388699}, {\"__ref__\": 1258267935}, {\"__ref__\": 416246226}]}]}]}, {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"Einops\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"einops\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"signature\": [[0], [0]]}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 500388699}]}, {\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 500388699}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [1, 0], \"_dom\": [{\"__ref__\": 1637696304}, {\"__ref__\": 1258267935}, {\"__ref__\": 416246226}]}, {\"__type__\": \"Rearrangement\", \"mapping\": [1, 2], \"_dom\": [{\"__ref__\": 1637696304}, {\"__ref__\": 1258267935}, {\"__ref__\": 416246226}]}], \"backup_degree\": null}]}, \"block_tag\": {\"__ref__\": 1781441881}}}", "settings": {"darkMode": true, "debugBorders": false, "width": 6000, "subBlocks": false, "drawnBlockTags": [], "legend": true, "inspectionBoxes": true, "axisHover": "legend", "axisLabelFontSize": 0.8, "title": "Scaled dot-product attention", "heading": "none", "displayMode": "fast"}, "auxiliary": {"legend": [{"latex": "d", "text": "d", "size": 64, "codeName": "head_dim", "sizeCodeName": null, "uids": [416246226, 1763675791]}, {"latex": "h", "text": "h", "size": 40, "codeName": "num_attention_heads", "sizeCodeName": null, "uids": [1258267935]}, {"latex": "x", "text": "x", "size": null, "codeName": "tokens", "sizeCodeName": null, "uids": [1637696304]}, {"latex": "y", "text": "y", "size": null, "codeName": "key_positions", "sizeCodeName": null, "uids": [500388699]}], "blocks": {"1781441881": {"title": "\\text{Scaled dot-product attention}", "formula": null, "description": "", "references": []}, "1767574418": {"title": "\\text{Attention probabilities}", "formula": "P_{hij}=\\mathrm{softmax}_j(Q_{hi}K_{hj}^{T}/8+M_{ij})", "description": "The additive mask excludes padded keys or disallowed sequence IDs. Attention is bidirectional. Each row is normalized over key positions.", "references": [{"label": "layers.py \u00b7 435\u2013473", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L435-L473", "path": null, "line": null, "endLine": null, "icon": null}]}}, "expansions": {"3": {"operator": "SoftMax", "latex": "SoftMax", "formula": "\\mathrm{softmax}_{y}(s) = \\frac{e^{s}}{\\sum_{i_{y} \\in y} e^{s[i_{y}]}}", "description": "The exponential of each score divided by the sum of the exponentials over the axis the operator consumes, which is the exponential followed by the L1 norm.", "expansion": "{\"uid_repository\": {\"433426983\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 433426983, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"h\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": null, \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"40\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}}, \"1258267935\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 1258267935, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"h\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": null, \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"40\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}, \"_size\": {\"__ref__\": 433426983}}, \"534219940\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 534219940, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"x\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}}}, \"1637696304\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 1637696304, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"x\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"_size\": {\"__ref__\": 534219940}}, \"2006008304\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 2006008304, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"y\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}}}, \"500388699\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 500388699, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"y\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"_size\": {\"__ref__\": 2006008304}}}, \"data\": {\"__type__\": \"Composed\", \"content\": [{\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"Arithmetic\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"e^{x}\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"operator\": \"arithmetic\", \"formula\": {\"__type__\": \"Power\", \"base\": {\"__type__\": \"Constant\", \"symbol\": {\"__registered__\": \"enum\", \"type\": \"ConstantSymbol\", \"name\": \"EULER\"}}, \"exponent\": {\"__type__\": \"FreeInput\"}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0, 1, 2], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}], \"backup_degree\": null}, {\"__type__\": \"Rearrangement\", \"mapping\": [0, 0], \"_dom\": [{\"__type__\": \"Array\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}]}, {\"__type__\": \"ProductOfMorphisms\", \"content\": [{\"__type__\": \"Composed\", \"content\": [{\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"Einops\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"einops\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"signature\": [[0]]}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 500388699}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0, 1], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}]}], \"backup_degree\": null}, {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"Arithmetic\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"x^{-1}\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"operator\": \"arithmetic\", \"formula\": {\"__type__\": \"Power\", \"base\": {\"__type__\": \"FreeInput\"}, \"exponent\": {\"__type__\": \"Integer\", \"_value\": -1}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0, 1], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}]}], \"backup_degree\": null}]}, {\"__type__\": \"Rearrangement\", \"mapping\": [0], \"_dom\": [{\"__type__\": \"Array\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}]}]}, {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"Einops\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"einops\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"signature\": [[], []]}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}, {\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0, 1], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}, {\"__type__\": \"Rearrangement\", \"mapping\": [0, 1, 2], \"_dom\": [{\"__ref__\": 1258267935}, {\"__ref__\": 1637696304}, {\"__ref__\": 500388699}]}], \"backup_degree\": null}]}}", "auxiliary": {}, "references": []}}}}</script><script src="ncd-embed.js"></script><script src="tsncd.f271d5573f11.js"></script></body></html>

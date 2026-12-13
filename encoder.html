@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- Generated diagram page; do not edit. -->
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESM C 6B with a layer 60 SAE · ESM C 6B</title><script>(() => { const theme = new URLSearchParams(location.search).get('theme'); document.documentElement.dataset.ncdTheme = theme === 'light' || theme === 'dark' ? theme : 'dark'; })();</script><style>html[data-ncd-theme="light"]{color-scheme:light}html[data-ncd-theme="light"] body{background-color:#ffffff;color:#000000}html[data-ncd-theme="dark"]{color-scheme:dark}html[data-ncd-theme="dark"] body{background-color:#1e1e1e;color:#dedede}</style><style>/* The page is painted in the canvas colour of the dark theme before the
+       bundle runs, which is `darkDiagramTheme` in `src/display/Render/DiagramTheme.ts`,
+       and `src/display/loadingScreen.ts` repaints it in the theme of the
+       message once the message is known. */
+    html {
+      color-scheme: dark;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: sans-serif;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #1e1e1e;
+      color: #dedede;
+    }
+    .page-loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .page-loading-ring {
+      width: 36px;
+      height: 36px;
+      border: 3px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: page-loading-turn 0.9s linear infinite;
+    }
+    @keyframes page-loading-turn {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    button {
+      margin-right: 10px;
+      padding: 5px 10px;
+    }
+    @media (any-pointer: coarse) {
+      .inspection-box-close::after {
+        content: '';
+        position: absolute;
+        top: -6px;
+        right: -10px;
+        width: 64px;
+        height: 56px;
+      }
+    }
+    .diagram-container {
+      display: flex;
+      flex-direction: row;
+      min-width: 50px;
+      width: fit-content;
+      height: fit-content;
+    }
+    .horizontal-box {
+      display: flex;
+      flex-direction: row;
+      justify-content: start;
+      align-items: center;
+      height: fit-content;
+      width: fit-content;
+    }
+    .vertical-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      height: fit-content;
+      width: fit-content;
+    }
+    .anchor {
+      height: 20px;
+      width: 0px;
+    }
+    .fill {
+      height: 100%;
+      width: 100%;
+      /* display: flex;
+      flex-direction: row;
+      justify-content: start;
+      align-items: center; */
+      /* height: fit-content;
+      width: fit-content; */
+    }
+    .times {
+      display: flex;
+      flex-direction: column;
+      /* align-items: stretch; */
+      width: 100%;
+      flex-grow: 1; /* Don't grow unless forced */
+      flex-shrink: 1; /* Can shrink */
+      flex-basis: auto; /* Fit content */
+      justify-content: space-evenly;
+      /* min-width: 50px;
+      max-width: 100px; */
+      /* width: fit-content; */
+      /* max-width: 100px; */
+      flex: 1;
+    }
+    .compose {
+      display: flex;
+      flex-direction: row;
+      flex: 1 1 auto;
+      justify-content: start;
+      align-items: center;
+      height: fit-content;
+      width: fit-content;
+    }
+    .floating-svg {
+      position: absolute;
+      left: 0px;
+      /* right: 0px; */
+      top: 0px;
+      width: 0px;
+      height: 0px;
+      background-color: lightblue;
+      z-index: -2;
+    }
+    .floating-svg-2 {
+      position: absolute;
+      left: 0px;
+      /* right: 0px; */
+      top: 0px;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+    .floating-text {
+      /* This ensures it is not part of flexbox sizing. */
+      position: relative;
+      width: 0px;
+      height: 0px;
+      background-color: white;
+      /* border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 5px 10px; */
+      font-family: Arial, sans-serif;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      /* No need for z-index unless you have multiple overlapping elements */
+    }
+    .array-indexes {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      flex-grow: 1; /* Don't grow unless forced */
+      flex-shrink: 1; /* Can shrink */
+      flex-basis: auto; /* Fit content */
+      justify-content: space-evenly;
+      flex: 1;
+      width: fit-content;
+    }
+    .times-gap {
+      position: relative;
+      /* flex: 1 1 20px; */
+      height: 20px;
+      width: 100%;
+      /* width: fit-content; */
+      display: flex;
+      overflow: hidden;
+      width: fit-content;
+      svg { 
+        stroke-dasharray: 10,10;
+        min-width: 10px;
+        /* width: 100%; */
+      }
+    }
+    .separator {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+      height: 100%;
+    }
+    .morphism {
+      display: flex;
+      flex-direction: row;
+      /* min-width: 50px; */
+      width: fit-content;
+      height: 50px;
+      overflow: hidden;
+    }
+    .broadcasted {
+      display: flex;
+      /* flex: 0 1 50px; */
+      width: 50px;
+      height: 50px;
+      overflow: hidden;
+    }
+    .broadcasted-core {
+      position: relative;
+      width: 50px;
+      /* height: 50px; */
+      min-height: 0;
+      /* align-self: stretch; */
+    }
+    .broadcasted-horizontal-box {
+      display: flex;
+      /* flex: 1 1 auto; */
+      width: fit-content;
+      flex-direction: row;
+      /* justify-content: flex-start; */
+      align-items: center;
+      min-height: 0;
+    }
+    .broadcasted-anchor-column {
+      display: flex;
+      flex: 0 1 0px;
+      flex-direction: column;
+      width: 10px;
+      justify-content: space-around;
+    }
+    .broadcasted-anchor {
+      position: relative;
+      width: 10px;
+      height: 0px;
+      flex: 1 1 0px;
+    }
+    .wire {
+      position: relative;
+      flex: 1 1 20px;
+      height: 0px;
+      width: 0px;
+    }
+    /* New Styles */
+    .stack_main {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      min-width: 50px;
+      width: fit-content;
+      height: fit-content;
+    }
+    .stack_annotations {
+      position: absolute;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: row;
+      min-width: 50px;
+      width: fit-content;
+      height: fit-content;
+    }
+    .annotation_katex {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* The legend and the inspection boxes. `src/advanced_display/` writes the
+       colours of both, because they follow the diagram's theme. */
+    .axis-legend {
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+    .axis-legend td, .axis-legend th {
+      vertical-align: middle;
+    }
+    .inspection-box {
+      position: absolute;
+      overflow: auto;
+    }
+    .inspection-box-header {
+      font-size: 1.1em;
+    }
+    .inspection-box-references a {
+      color: inherit;
+    }
+    .inspection-box-diagram {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      width: fit-content;
+      height: fit-content;
+    }</style></head><body><h1 id="page-heading" hidden>tsncd</h1><div id="page-loading" class="page-loading"><div class="page-loading-ring"></div></div><div id="diagram" class="stack_main"></div><script type="application/json" id="tsncd-embedded-message">{"msgType": "dataUpdate", "data": "{\"uid_repository\": {\"1955852608\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 1955852608, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"m\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": \"hidden_size_size\", \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"2560\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}}, \"814172171\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 814172171, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"m\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": \"hidden_size\", \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"2560\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}, \"_size\": {\"__ref__\": 1955852608}}, \"1082232630\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 1082232630, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Embedding}\", \"description\": \"Learned lookup into 64 rows. Input token IDs include boundary tokens.\", \"fill_color\": \"#FAF4CC\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"Open diagram\", \"url\": \"embedding.html\", \"path\": null, \"line\": null, \"end_line\": null}, {\"__type__\": \"CodeReference\", \"label\": \"model.py \\u00b7 257\\u2013269\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/model.py#L257-L269\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"H_0=E[I]\", \"drawing\": null}}, \"2061799235\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 2061799235, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"x\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": \"tokens_size\", \"exponent\": null}}}, \"1805645500\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 1805645500, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"x\", \"subscript\": null, \"settings\": null, \"code_form\": \"tokens\", \"exponent\": null}}, \"_size\": {\"__ref__\": 2061799235}}, \"606565664\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 606565664, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Transformer block}\", \"description\": \"Distinct parameters in each block. Attention updates the residual before the feed-forward branch.\", \"fill_color\": \"#FAF4CC\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"Open diagram\", \"url\": \"block.html\", \"path\": null, \"line\": null, \"end_line\": null}, {\"__type__\": \"CodeReference\", \"label\": \"layers.py \\u00b7 598\\u2013608\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L598-L608\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"X_l=B_l(X_{l-1})\", \"drawing\": null}}, \"1670531388\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 1670531388, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 60}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Transformer stack}\", \"description\": \"The loop count denotes separate blocks with the same structure.\", \"fill_color\": \"#F3DBE7\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"layers.py \\u00b7 703\\u2013720\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L703-L720\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"X_l=B_l(X_{l-1})\", \"drawing\": null}}, \"60585378\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 60585378, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Transformer block}\", \"description\": \"Distinct parameters in each block. Attention updates the residual before the feed-forward branch.\", \"fill_color\": \"#FAF4CC\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"Open diagram\", \"url\": \"block.html\", \"path\": null, \"line\": null, \"end_line\": null}, {\"__type__\": \"CodeReference\", \"label\": \"layers.py \\u00b7 598\\u2013608\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L598-L608\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"X_l=B_l(X_{l-1})\", \"drawing\": null}}, \"2053893865\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 2053893865, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 20}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Transformer stack}\", \"description\": \"The loop count denotes separate blocks with the same structure.\", \"fill_color\": \"#F3DBE7\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"layers.py \\u00b7 703\\u2013720\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L703-L720\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"X_l=B_l(X_{l-1})\", \"drawing\": null}}, \"1950071270\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 1950071270, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Layer normalization}\", \"description\": \"Normalize across all 2,560 channels with the population variance. Learned scale only.\", \"fill_color\": \"#F3DBE7\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"layers.py \\u00b7 662\\u2013668\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L662-L668\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"\\\\gamma\\\\odot(z-\\\\mu)/\\\\sqrt{\\\\sigma^2+10^{-5}}\", \"drawing\": null}}, \"136350803\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 136350803, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Final norm}\", \"description\": \"Scale only. The raw state is available separately. The last collected state is normalized.\", \"fill_color\": \"#F3DBE7\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"layers.py \\u00b7 703\\u2013720\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L703-L720\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"H_{80}=\\\\mathrm{LN}_{\\\\gamma}(X_{80})\", \"drawing\": null}}, \"932547231\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 932547231, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"v\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": \"vocab_size_size\", \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"64\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}}, \"1692636611\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 1692636611, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"v\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": \"vocab_size\", \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"64\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}, \"_size\": {\"__ref__\": 932547231}}, \"765602118\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 765602118, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Language head}\", \"description\": \"Per-token logits from the normalized final state.\", \"fill_color\": \"#FAF4CC\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"Open diagram\", \"url\": \"logits.html\", \"path\": null, \"line\": null, \"end_line\": null}, {\"__type__\": \"CodeReference\", \"label\": \"model.py \\u00b7 542\\u2013553\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/model.py#L542-L553\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"\\\\mathrm{LM}(H_{80})\", \"drawing\": null}}, \"1118726252\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 1118726252, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"n\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": \"valid_tokens_size\", \"exponent\": null}}}, \"896779038\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 896779038, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"n\", \"subscript\": null, \"settings\": null, \"code_form\": \"valid_tokens\", \"exponent\": null}}, \"_size\": {\"__ref__\": 1118726252}}, \"1888989098\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 1888989098, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Select valid tokens}\", \"description\": \"The batch axis is implicit. Boolean indexing flattens valid positions across the batch, retaining CLS and EOS. The attached SAE path rejects mask tokens.\", \"fill_color\": \"#FAF4CC\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"Open diagram\", \"url\": \"sae-input.html\", \"path\": null, \"line\": null, \"end_line\": null}, {\"__type__\": \"CodeReference\", \"label\": \"model.py \\u00b7 330\\u2013377\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/model.py#L330-L377\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"X=H_{60}[\\\\mathrm{valid}]\", \"drawing\": null}}, \"929237731\": {\"__type__\": \"FreeNumeric\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"FreeNumeric\"}, \"_id\": 929237731, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"c\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": true, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": \"codebook_dim_size\", \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"16384\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}}, \"906357014\": {\"__type__\": \"RawAxis\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"RawAxis\"}, \"_id\": 906357014, \"_name\": {\"__type__\": \"DynamicName\", \"body\": \"c\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": false, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUBSCRIPT\"}}, \"code_form\": \"codebook_dim\", \"exponent\": {\"__type__\": \"DynamicName\", \"body\": \"16384\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}}, \"_size\": {\"__ref__\": 929237731}}, \"1741422100\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 1741422100, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Layer 60 sparse autoencoder}\", \"description\": \"The example uses 16,384 features and k = 64. The feature readout does not modify the transformer.\", \"fill_color\": \"#FAF4CC\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"Open diagram\", \"url\": \"sae.html\", \"path\": null, \"line\": null, \"end_line\": null}, {\"__type__\": \"CodeReference\", \"label\": \"sae.py \\u00b7 139\\u2013170\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/sae.py#L139-L170\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"a=\\\\mathrm{TopK}_{64}(\\\\mathrm{ReLU}((z-b_{dec})W_{enc}))\", \"drawing\": null}}, \"1345352227\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 1345352227, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{Layer 60 readout}\", \"description\": \"The example reads the state after block 60. This branch is optional.\", \"fill_color\": \"#F3DBE7\", \"references\": [{\"__type__\": \"CodeReference\", \"label\": \"model.py \\u00b7 330\\u2013377\", \"url\": \"https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/model.py#L330-L377\", \"path\": null, \"line\": null, \"end_line\": null}], \"formula\": \"a=\\\\mathrm{SAE}(H_{60}[\\\\mathrm{valid}])\", \"drawing\": null}}, \"769835904\": {\"__type__\": \"BlockTag\", \"uid\": {\"__type__\": \"UID\", \"_type\": {\"__registered__\": \"type\", \"repr\": \"BlockTag\"}, \"_id\": 769835904, \"_name\": null}, \"repetition\": {\"__type__\": \"Integer\", \"_value\": 1}, \"aesthetics\": {\"__type__\": \"BlockAesthetics\", \"title\": \"\\\\text{ESM C 6B with a layer 60 SAE}\", \"description\": \"\", \"fill_color\": \"#F3DBE7\", \"references\": [], \"formula\": null, \"drawing\": null}}}, \"data\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Composed\", \"content\": [{\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"BlockOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"E\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": true, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}, \"block\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"GenericOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"E\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": []}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 1082232630}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0], \"_dom\": [{\"__ref__\": 1805645500}]}], \"backup_degree\": null}, {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"BlockOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"B\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": true, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}, \"block\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"GenericOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"B\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 606565664}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 1670531388}}, {\"__type__\": \"Rearrangement\", \"mapping\": [0, 0], \"_dom\": [{\"__type__\": \"Array\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}]}, {\"__type__\": \"ProductOfMorphisms\", \"content\": [{\"__type__\": \"Composed\", \"content\": [{\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"BlockOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"B\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": true, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}, \"block\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"GenericOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"B\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 60585378}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 2053893865}}, {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"BlockOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"\\\\mathrm{LN}\", \"subscript\": {\"__type__\": \"DynamicName\", \"body\": \"{\\\\gamma}\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": true, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}, \"block\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"GenericOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"\\\\mathrm{LN}_{\\\\gamma}\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 1950071270}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0], \"_dom\": [{\"__ref__\": 1805645500}]}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 136350803}}]}, {\"__type__\": \"Rearrangement\", \"mapping\": [0], \"_dom\": [{\"__type__\": \"Array\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}]}]}, {\"__type__\": \"Rearrangement\", \"mapping\": [0, 0, 1], \"_dom\": [{\"__type__\": \"Array\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}, {\"__type__\": \"Array\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}]}, {\"__type__\": \"ProductOfMorphisms\", \"content\": [{\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"BlockOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"LM\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": true, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}, \"block\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"GenericOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"LM\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1692636611}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 765602118}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__registered__\": \"enum\", \"type\": \"WeaveMode\", \"name\": \"TILED\"}, {\"__ref__\": 1692636611}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [0], \"_dom\": [{\"__ref__\": 1805645500}]}], \"backup_degree\": null}, {\"__type__\": \"Rearrangement\", \"mapping\": [0], \"_dom\": [{\"__type__\": \"Array\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}]}, {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Composed\", \"content\": [{\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"BlockOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"\\\\mathrm{valid}\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": true, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}, \"block\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"GenericOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"select\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 896779038}, {\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 1888989098}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 1805645500}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 896779038}, {\"__ref__\": 814172171}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"BlockOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"SAE\", \"subscript\": null, \"settings\": {\"__type__\": \"DynamicNameSettings\", \"bold\": true, \"overline\": false, \"absolute\": false, \"typewriter\": false, \"exponent_placement\": {\"__registered__\": \"enum\", \"type\": \"ExponentPlacement\", \"name\": \"SUPERSCRIPT\"}}, \"code_form\": null, \"exponent\": null}, \"block\": {\"__type__\": \"Block\", \"body\": {\"__type__\": \"Broadcasted\", \"operator\": {\"__type__\": \"GenericOperator\", \"name\": {\"__type__\": \"DynamicName\", \"body\": \"SAE\", \"subscript\": null, \"settings\": null, \"code_form\": null, \"exponent\": null}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 896779038}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 896779038}, {\"__ref__\": 906357014}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}, \"block_tag\": {\"__ref__\": 1741422100}}}, \"input_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 896779038}, {\"__ref__\": 814172171}]}], \"output_weaves\": [{\"__type__\": \"Weave\", \"datatype\": {\"__type__\": \"Reals\"}, \"_shape\": [{\"__ref__\": 896779038}, {\"__ref__\": 906357014}]}], \"reindexings\": [{\"__type__\": \"Rearrangement\", \"mapping\": [], \"_dom\": []}], \"backup_degree\": null}]}, \"block_tag\": {\"__ref__\": 1345352227}}]}]}, \"block_tag\": {\"__ref__\": 769835904}}}", "settings": {"darkMode": true, "debugBorders": false, "width": 6000, "subBlocks": false, "drawnBlockTags": [], "legend": true, "inspectionBoxes": true, "axisHover": "legend", "axisLabelFontSize": 0.8, "title": "ESM C 6B with a layer 60 SAE", "heading": "none", "displayMode": "fast"}, "auxiliary": {"legend": [{"latex": "c", "text": "c", "size": 16384, "codeName": "codebook_dim", "sizeCodeName": "codebook_dim_size", "uids": [906357014]}, {"latex": "m", "text": "m", "size": 2560, "codeName": "hidden_size", "sizeCodeName": "hidden_size_size", "uids": [814172171]}, {"latex": "n", "text": "n", "size": null, "codeName": "valid_tokens", "sizeCodeName": "valid_tokens_size", "uids": [896779038]}, {"latex": "v", "text": "v", "size": 64, "codeName": "vocab_size", "sizeCodeName": "vocab_size_size", "uids": [1692636611]}, {"latex": "x", "text": "x", "size": null, "codeName": "tokens", "sizeCodeName": "tokens_size", "uids": [1805645500]}], "blocks": {"769835904": {"title": "\\text{ESM C 6B with a layer 60 SAE}", "formula": null, "description": "", "references": []}, "1082232630": {"title": "\\text{Embedding}", "formula": "H_0=E[I]", "description": "Learned lookup into 64 rows. Input token IDs include boundary tokens.", "references": [{"label": "Open diagram", "url": "embedding.html", "path": null, "line": null, "endLine": null, "icon": null}, {"label": "model.py \u00b7 257\u2013269", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/model.py#L257-L269", "path": null, "line": null, "endLine": null, "icon": null}]}, "1670531388": {"title": "\\text{Transformer stack}", "formula": "X_l=B_l(X_{l-1})", "description": "The loop count denotes separate blocks with the same structure.", "references": [{"label": "layers.py \u00b7 703\u2013720", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L703-L720", "path": null, "line": null, "endLine": null, "icon": null}]}, "606565664": {"title": "\\text{Transformer block}", "formula": "X_l=B_l(X_{l-1})", "description": "Distinct parameters in each block. Attention updates the residual before the feed-forward branch.", "references": [{"label": "Open diagram", "url": "block.html", "path": null, "line": null, "endLine": null, "icon": null}, {"label": "layers.py \u00b7 598\u2013608", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L598-L608", "path": null, "line": null, "endLine": null, "icon": null}]}, "2053893865": {"title": "\\text{Transformer stack}", "formula": "X_l=B_l(X_{l-1})", "description": "The loop count denotes separate blocks with the same structure.", "references": [{"label": "layers.py \u00b7 703\u2013720", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L703-L720", "path": null, "line": null, "endLine": null, "icon": null}]}, "60585378": {"title": "\\text{Transformer block}", "formula": "X_l=B_l(X_{l-1})", "description": "Distinct parameters in each block. Attention updates the residual before the feed-forward branch.", "references": [{"label": "Open diagram", "url": "block.html", "path": null, "line": null, "endLine": null, "icon": null}, {"label": "layers.py \u00b7 598\u2013608", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L598-L608", "path": null, "line": null, "endLine": null, "icon": null}]}, "136350803": {"title": "\\text{Final norm}", "formula": "H_{80}=\\mathrm{LN}_{\\gamma}(X_{80})", "description": "Scale only. The raw state is available separately. The last collected state is normalized.", "references": [{"label": "layers.py \u00b7 703\u2013720", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L703-L720", "path": null, "line": null, "endLine": null, "icon": null}]}, "1950071270": {"title": "\\text{Layer normalization}", "formula": "\\gamma\\odot(z-\\mu)/\\sqrt{\\sigma^2+10^{-5}}", "description": "Normalize across all 2,560 channels with the population variance. Learned scale only.", "references": [{"label": "layers.py \u00b7 662\u2013668", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/layers.py#L662-L668", "path": null, "line": null, "endLine": null, "icon": null}]}, "765602118": {"title": "\\text{Language head}", "formula": "\\mathrm{LM}(H_{80})", "description": "Per-token logits from the normalized final state.", "references": [{"label": "Open diagram", "url": "logits.html", "path": null, "line": null, "endLine": null, "icon": null}, {"label": "model.py \u00b7 542\u2013553", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/model.py#L542-L553", "path": null, "line": null, "endLine": null, "icon": null}]}, "1345352227": {"title": "\\text{Layer 60 readout}", "formula": "a=\\mathrm{SAE}(H_{60}[\\mathrm{valid}])", "description": "The example reads the state after block 60. This branch is optional.", "references": [{"label": "model.py \u00b7 330\u2013377", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/model.py#L330-L377", "path": null, "line": null, "endLine": null, "icon": null}]}, "1888989098": {"title": "\\text{Select valid tokens}", "formula": "X=H_{60}[\\mathrm{valid}]", "description": "The batch axis is implicit. Boolean indexing flattens valid positions across the batch, retaining CLS and EOS. The attached SAE path rejects mask tokens.", "references": [{"label": "Open diagram", "url": "sae-input.html", "path": null, "line": null, "endLine": null, "icon": null}, {"label": "model.py \u00b7 330\u2013377", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/model.py#L330-L377", "path": null, "line": null, "endLine": null, "icon": null}]}, "1741422100": {"title": "\\text{Layer 60 sparse autoencoder}", "formula": "a=\\mathrm{TopK}_{64}(\\mathrm{ReLU}((z-b_{dec})W_{enc}))", "description": "The example uses 16,384 features and k = 64. The feature readout does not modify the transformer.", "references": [{"label": "Open diagram", "url": "sae.html", "path": null, "line": null, "endLine": null, "icon": null}, {"label": "sae.py \u00b7 139\u2013170", "url": "https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmc/sae.py#L139-L170", "path": null, "line": null, "endLine": null, "icon": null}]}}}}</script><script src="ncd-embed.js"></script><script src="tsncd.f271d5573f11.js"></script></body></html>

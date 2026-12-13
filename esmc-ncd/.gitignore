@@ -1,0 +1,7 @@
+.pyncd/
+.venv/
+__pycache__/
+node_modules/
+out/
+.DS_Store
+.ruff_cache/
